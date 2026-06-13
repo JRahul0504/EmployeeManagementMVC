@@ -1,0 +1,27 @@
+﻿@model EmployeeManagementMVC.Models.DepartmentDto
+
+<h2>Edit Department</h2>
+
+<form asp-action="Edit">
+
+    <input asp-for="Id" type="hidden" />
+
+    <div class="mb-3">
+
+        <label>Department Name</label>
+
+        <input asp-for="DepartmentName"
+               class="form-control" />
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+        Update
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Back
+    </a>
+
+</form>

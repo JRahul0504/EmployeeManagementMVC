@@ -1,0 +1,460 @@
+﻿@{
+    ViewData["Title"] = "Settings";
+}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold">
+
+            <i class="fa-solid fa-gear me-2"></i>
+
+            Settings
+
+        </h2>
+
+        <p class="text-muted">
+
+            Manage your application preferences and system settings.
+
+        </p>
+
+    </div>
+
+    <div class="row">
+
+        <!-- Profile Settings -->
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h5 class="mb-0">
+
+                        <i class="fa-solid fa-user me-2"></i>
+
+                        Profile Settings
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Full Name
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               value="User">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Email
+                        </label>
+
+                        <input type="email"
+                               class="form-control"
+                               value="user@ems.com">
+
+                    </div>
+
+                    <button class="btn btn-primary">
+
+                        Save Profile
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Security -->
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-header bg-danger text-white">
+
+                    <h5 class="mb-0">
+
+                        <i class="fa-solid fa-lock me-2"></i>
+
+                        Security
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Current Password
+                        </label>
+
+                        <input type="password"
+                               class="form-control">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            New Password
+                        </label>
+
+                        <input type="password"
+                               class="form-control">
+
+                    </div>
+
+                    <button class="btn btn-danger">
+
+                        Change Password
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Notifications -->
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-header bg-success text-white">
+
+                    <h5 class="mb-0">
+
+                        <i class="fa-solid fa-bell me-2"></i>
+
+                        Notifications
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="form-check form-switch mb-3">
+
+                        <input class="form-check-input"
+                               type="checkbox"
+                               checked>
+
+                        <label class="form-check-label">
+
+                            Email Notifications
+
+                        </label>
+
+                    </div>
+
+                    <div class="form-check form-switch mb-3">
+
+                        <input class="form-check-input"
+                               type="checkbox"
+                               checked>
+
+                        <label class="form-check-label">
+
+                            SMS Notifications
+
+                        </label>
+
+                    </div>
+
+                    <div class="form-check form-switch">
+
+                        <input class="form-check-input"
+                               type="checkbox">
+
+                        <label class="form-check-label">
+
+                            Push Notifications
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Appearance -->
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-header bg-dark text-white">
+
+                    <h5 class="mb-0">
+
+                        <i class="fa-solid fa-palette me-2"></i>
+
+                        Appearance
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        Choose Theme
+                    </p>
+
+                    <button class="btn btn-dark me-2">
+
+                        Dark Mode
+
+                    </button>
+
+                    <button class="btn btn-light border">
+
+                        Light Mode
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Company Settings -->
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-header bg-info text-white">
+
+                    <h5 class="mb-0">
+
+                        <i class="fa-solid fa-building me-2"></i>
+
+                        Company Settings
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Company Name
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               value="ABC Technologies Pvt Ltd">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Support Email
+                        </label>
+
+                        <input type="email"
+                               class="form-control"
+                               value="support@abc.com">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Contact Number
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               value="+91 98765 43210">
+
+                    </div>
+
+                    <button class="btn btn-info text-white">
+
+                        Save Company Settings
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- System Information -->
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-header bg-secondary text-white">
+
+                    <h5 class="mb-0">
+
+                        <i class="fa-solid fa-server me-2"></i>
+
+                        System Information
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+
+                        <strong>Version:</strong>
+                        1.0.0
+
+                    </p>
+
+                    <p>
+
+                        <strong>Environment:</strong>
+                        Production
+
+                    </p>
+
+                    <p>
+
+                        <strong>Database:</strong>
+                        SQL Server
+
+                    </p>
+
+                    <p>
+
+                        <strong>Last Backup:</strong>
+                        Today 02:00 AM
+
+                    </p>
+
+                    <p>
+
+                        <strong>Server Status:</strong>
+
+                        <span class="badge bg-success">
+
+                            Running
+
+                        </span>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Audit Logs -->
+
+        <div class="col-12 mb-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-header bg-warning">
+
+                    <h5 class="mb-0">
+
+                        <i class="fa-solid fa-clock-rotate-left me-2"></i>
+
+                        Recent Activity Logs
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-hover">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Date</th>
+
+                                <th>Activity</th>
+
+                                <th>User</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>04-Jun-2026</td>
+
+                                <td>Employee Added</td>
+
+                                <td>Admin</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>04-Jun-2026</td>
+
+                                <td>Department Updated</td>
+
+                                <td>Admin</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>03-Jun-2026</td>
+
+                                <td>User Login</td>
+
+                                <td>HR Manager</td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

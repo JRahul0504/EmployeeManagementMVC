@@ -1,0 +1,400 @@
+﻿@model List<EmployeeManagementMVC.Models.EmployeeDto>
+
+@using Microsoft.AspNetCore.Http
+
+@{
+    ViewData["Title"] = "Employees";
+
+    var role = Context.Session.GetString("Role");
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+
+        <i class="fa-solid fa-circle-check me-2"></i>
+
+        @TempData["Success"]
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert">
+        </button>
+
+    </div>
+}
+
+<div class="card shadow-sm border-0">
+
+    <div class="card-header bg-white border-0 p-4">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-6">
+
+                <h3 class="fw-bold mb-1">
+                    Employee Management
+                </h3>
+
+                <p class="text-muted mb-0">
+                    Manage all employee records
+                </p>
+
+            </div>
+
+            <div class="col-md-6 text-md-end">
+
+                @if (role == "Admin")
+                {
+                    <a asp-action="Create"
+                       class="btn btn-primary">
+
+                        <i class="fa-solid fa-plus me-2"></i>
+
+                        Add Employee
+
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card-body">
+
+        <!-- Search & Filters -->
+
+        <form method="get">
+
+            <div class="row mb-4">
+
+                <div class="col-md-5">
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-search"></i>
+                        </span>
+
+                        <input type="text"
+                               name="searchTerm"
+                               value="@ViewBag.SearchTerm"
+                               class="form-control"
+                               placeholder="Search employee..." />
+
+                        <a asp-action="Index"
+                           class="btn btn-outline-secondary">
+
+                            Clear
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <select name="department"
+                            id="departmentFilter"
+                            class="form-select">
+
+                        <option value="All">
+                            All Departments
+                        </option>
+
+                        @foreach (var dept in Model
+                        .Select(x => x.DepartmentName)
+                        .Distinct()
+                        .OrderBy(x => x))
+                        {
+                            <option value="@dept"
+                                    selected="@(ViewBag.Department == dept)">
+
+                                @dept
+
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <select name="status"
+                            id="statusFilter"
+                            class="form-select">
+
+                        <option value="All">
+                            All Status
+                        </option>
+
+                        <option value="Active"
+                                selected="@(ViewBag.Status == "Active")">
+
+                            Active
+
+                        </option>
+
+                        <option value="Inactive"
+                                selected="@(ViewBag.Status == "Inactive")">
+
+                            Inactive
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+
+                        <i class="fa-solid fa-filter me-2"></i>
+
+                        Filter
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+        <!-- Employee Table -->
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th>Employee</th>
+
+                        <th>Email</th>
+
+                        <th>Phone</th>
+
+                        <th>Department</th>
+
+                        <th>Salary</th>
+
+                        <th>Status</th>
+
+                        <th width="180">
+                            Actions
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+
+                                <td>
+
+                                    <div class="d-flex align-items-center">
+
+                                        <img src="https://i.pravatar.cc/50?u=@item.Id"
+                                             class="avatar me-3" />
+
+                                        <div>
+
+                                            <strong>
+                                                @item.Name
+                                            </strong>
+
+                                            <div class="small text-muted">
+                                                ID: @item.Id
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    @item.Email
+                                </td>
+
+                                <td>
+                                    @item.Phone
+                                </td>
+
+                                <td>
+
+                                    <span class="badge bg-primary">
+
+                                        @item.DepartmentName
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    ₹@item.Salary.ToString("N0")
+
+                                </td>
+
+                                <td>
+
+                                    @if (item.Status == "Active")
+                                    {
+                                        <span class="badge bg-success">
+
+                                            <i class="fa-solid fa-circle-check me-1"></i>
+
+                                            Active
+
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">
+
+                                            <i class="fa-solid fa-circle-xmark me-1"></i>
+
+                                            Inactive
+
+                                        </span>
+                                    }
+
+                                </td>
+
+                                <td>
+
+                                    <div class="btn-group">
+
+                                        <a asp-action="Details"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-info btn-sm">
+
+                                            <i class="fa-solid fa-eye"></i>
+
+                                        </a>
+
+                                        @if (role == "Admin")
+                                        {
+                                            <a asp-action="Edit"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-warning btn-sm">
+
+                                                <i class="fa-solid fa-pen"></i>
+
+                                            </a>
+
+                                            <a asp-action="Delete"
+                                               asp-route-id="@item.Id"
+                                               class="btn btn-danger btn-sm">
+
+                                                <i class="fa-solid fa-trash"></i>
+
+                                            </a>
+                                        }
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+
+                            <td colspan="7"
+                                class="text-center py-4">
+
+                                <i class="fa-solid fa-users-slash fa-2x text-muted mb-3"></i>
+
+                                <div>
+
+                                    No employees found.
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="card-footer bg-white">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-6">
+
+                <small class="text-muted">
+
+                    Total Employees: @Model.Count
+
+                </small>
+
+            </div>
+
+            <div class="col-md-6 text-end">
+
+                <small class="text-muted">
+
+                    Employee Management System
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts
+{
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function ()
+            {
+                document
+                .querySelectorAll(
+                    "#departmentFilter,#statusFilter"
+                )
+                .forEach(function (item)
+                {
+                    item.addEventListener(
+                        "change",
+                        function ()
+                        {
+                            this.form.submit();
+                        });
+                });
+            });
+
+    </script>
+}

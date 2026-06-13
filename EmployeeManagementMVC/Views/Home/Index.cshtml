@@ -1,0 +1,614 @@
+﻿@using Microsoft.AspNetCore.Http
+
+@{
+    ViewData["Title"] = "Dashboard";
+
+    var role = Context.Session.GetString("Role");
+    var username = Context.Session.GetString("Username");
+}
+
+<div class="container-fluid">
+
+    <!-- Welcome Section -->
+
+    <div class="row mb-4">
+
+        <div class="col-lg-12">
+
+            <div class="card stat-card">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <h2 class="fw-bold mb-2">
+                                Welcome, @username
+                            </h2>
+
+                            <p class="text-muted mb-0">
+                                Employee Management System Dashboard
+                            </p>
+
+                        </div>
+
+                        <div>
+
+                            @if (string.IsNullOrEmpty(role))
+                            {
+                                <a asp-controller="Account"
+                                   asp-action="Login"
+                                   class="btn btn-primary btn-lg me-2">
+
+                                    <i class="fa-solid fa-right-to-bracket me-2"></i>
+                                    Login
+
+                                </a>
+
+                                <a asp-controller="Account"
+                                   asp-action="Register"
+                                   class="btn btn-success btn-lg">
+
+                                    <i class="fa-solid fa-user-plus me-2"></i>
+                                    Register
+
+                                </a>
+                            }
+                            else
+                            {
+                                <a asp-controller="Employee"
+                                   asp-action="Index"
+                                   class="btn btn-primary btn-lg">
+
+                                    <i class="fa-solid fa-users me-2"></i>
+                                    Manage Employees
+
+                                </a>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card stat-card">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <h6 class="text-muted">
+                                Total Employees
+                            </h6>
+
+                            <h2 class="fw-bold">
+                                1,248
+                            </h2>
+
+                            <small class="text-success">
+                                +12% This Month
+                            </small>
+
+                        </div>
+
+                        <div class="stat-icon bg-primary">
+
+                            <i class="fa-solid fa-users"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card stat-card">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <h6 class="text-muted">
+                                Active Employees
+                            </h6>
+
+                            <h2 class="fw-bold">
+                                1,180
+                            </h2>
+
+                            <small class="text-success">
+                                +5% This Month
+                            </small>
+
+                        </div>
+
+                        <div class="stat-icon bg-success">
+
+                            <i class="fa-solid fa-user-check"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card stat-card">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <h6 class="text-muted">
+                                Departments
+                            </h6>
+
+                            <h2 class="fw-bold">
+                                24
+                            </h2>
+
+                            <small class="text-primary">
+                                Across Organization
+                            </small>
+
+                        </div>
+
+                        <div class="stat-icon bg-info">
+
+                            <i class="fa-solid fa-building"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card stat-card">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <h6 class="text-muted">
+                                Inactive Employees
+                            </h6>
+
+                            <h2 class="fw-bold">
+                                68
+                            </h2>
+
+                            <small class="text-danger">
+                                Requires Attention
+                            </small>
+
+                        </div>
+
+                        <div class="stat-icon bg-danger">
+
+                            <i class="fa-solid fa-user-xmark"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-lg-4">
+
+            <div class="card stat-card">
+
+                <div class="card-body text-center p-4">
+
+                    <i class="fa-solid fa-user-plus fa-3x text-primary mb-3"></i>
+
+                    <h5>Add Employee</h5>
+
+                    <p class="text-muted">
+                        Create a new employee profile.
+                    </p>
+
+                    <a asp-controller="Employee"
+                       asp-action="Create"
+                       class="btn btn-primary">
+
+                        Add Employee
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="card stat-card">
+
+                <div class="card-body text-center p-4">
+
+                    <i class="fa-solid fa-building fa-3x text-success mb-3"></i>
+
+                    <h5>Departments</h5>
+
+                    <p class="text-muted">
+                        Manage company departments.
+                    </p>
+
+                    <a asp-controller="Department"
+                       asp-action="Index"
+                       class="btn btn-success">
+
+                        View Departments
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="card stat-card">
+
+                <div class="card-body text-center p-4">
+
+                    <i class="fa-solid fa-users-gear fa-3x text-warning mb-3"></i>
+
+                    <h5>User Management</h5>
+
+                    <p class="text-muted">
+                        Manage application users.
+                    </p>
+
+                    <a asp-controller="User"
+                       asp-action="Index"
+                       class="btn btn-warning">
+
+                        Manage Users
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Department Overview -->
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-lg-6">
+
+            <div class="card table-card">
+
+                <div class="card-header bg-white">
+
+                    <h5 class="mb-0">
+                        Department Distribution
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="mb-3">
+
+                        <label class="fw-bold">
+                            Information Technology
+                        </label>
+
+                        <div class="progress">
+
+                            <div class="progress-bar bg-primary"
+                                 style="width:85%">
+
+                                85%
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="fw-bold">
+                            Human Resources
+                        </label>
+
+                        <div class="progress">
+
+                            <div class="progress-bar bg-success"
+                                 style="width:60%">
+
+                                60%
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="fw-bold">
+                            Finance
+                        </label>
+
+                        <div class="progress">
+
+                            <div class="progress-bar bg-info"
+                                 style="width:45%">
+
+                                45%
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div>
+
+                        <label class="fw-bold">
+                            Marketing
+                        </label>
+
+                        <div class="progress">
+
+                            <div class="progress-bar bg-warning"
+                                 style="width:30%">
+
+                                30%
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Recent Activity -->
+
+        <div class="col-lg-6">
+
+            <div class="card table-card">
+
+                <div class="card-header bg-white">
+
+                    <h5 class="mb-0">
+                        Recent Activity
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <ul class="list-group list-group-flush">
+
+                        <li class="list-group-item">
+
+                            <i class="fa-solid fa-user-plus text-success me-2"></i>
+
+                            New employee added
+
+                            <small class="float-end text-muted">
+                                5 min ago
+                            </small>
+
+                        </li>
+
+                        <li class="list-group-item">
+
+                            <i class="fa-solid fa-pen text-warning me-2"></i>
+
+                            Employee profile updated
+
+                            <small class="float-end text-muted">
+                                20 min ago
+                            </small>
+
+                        </li>
+
+                        <li class="list-group-item">
+
+                            <i class="fa-solid fa-building text-primary me-2"></i>
+
+                            Department created
+
+                            <small class="float-end text-muted">
+                                1 hour ago
+                            </small>
+
+                        </li>
+
+                        <li class="list-group-item">
+
+                            <i class="fa-solid fa-user-check text-success me-2"></i>
+
+                            Employee activated
+
+                            <small class="float-end text-muted">
+                                2 hours ago
+                            </small>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Employees -->
+
+    <div class="card table-card">
+
+        <div class="card-header bg-white">
+
+            <h5 class="mb-0">
+                Recent Employees
+            </h5>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table align-middle mb-0">
+
+                <thead class="table-light">
+
+                    <tr>
+
+                        <th>Employee</th>
+                        <th>Department</th>
+                        <th>Email</th>
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>
+
+                            <img src="https://i.pravatar.cc/40?img=1"
+                                 class="avatar me-2" />
+
+                            John Smith
+
+                        </td>
+
+                        <td>IT</td>
+
+                        <td>john@company.com</td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Active
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>
+
+                            <img src="https://i.pravatar.cc/40?img=2"
+                                 class="avatar me-2" />
+
+                            Emma Johnson
+
+                        </td>
+
+                        <td>HR</td>
+
+                        <td>emma@company.com</td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Active
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>
+
+                            <img src="https://i.pravatar.cc/40?img=3"
+                                 class="avatar me-2" />
+
+                            David Wilson
+
+                        </td>
+
+                        <td>Finance</td>
+
+                        <td>david@company.com</td>
+
+                        <td>
+                            <span class="badge bg-danger">
+                                Inactive
+                            </span>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

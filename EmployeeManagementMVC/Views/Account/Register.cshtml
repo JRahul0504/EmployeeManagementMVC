@@ -1,0 +1,297 @@
+﻿@model EmployeeManagementMVC.Models.RegisterDto
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <!-- Logo / Header -->
+
+        <div class="text-center mb-4">
+
+            <div class="mb-3">
+
+                <i class="fa-solid fa-user-plus fa-4x text-success"></i>
+
+            </div>
+
+            <h2 class="fw-bold">
+                Create Account
+            </h2>
+
+            <p class="text-muted">
+                Register to access Employee Management System
+            </p>
+
+        </div>
+
+        <!-- Error Message -->
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">
+
+                <i class="fa-solid fa-circle-exclamation me-2"></i>
+
+                @ViewBag.Error
+
+            </div>
+        }
+
+        <!-- Registration Form -->
+
+        <form asp-action="Register"
+              method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
+
+            <!-- Username -->
+
+            <div class="form-floating mb-3">
+
+                <input asp-for="Username"
+                       class="form-control"
+                       placeholder="Username" />
+
+                <label asp-for="Username">
+
+                    <i class="fa-solid fa-user me-2"></i>
+
+                    Username
+
+                </label>
+
+            </div>
+
+            <span asp-validation-for="Username"
+                  class="text-danger">
+            </span>
+
+            <!-- Email -->
+
+            <div class="form-floating mb-3">
+
+                <input asp-for="Email"
+                       class="form-control"
+                       placeholder="Email" />
+
+                <label asp-for="Email">
+
+                    <i class="fa-solid fa-envelope me-2"></i>
+
+                    Email Address
+
+                </label>
+
+            </div>
+
+            <span asp-validation-for="Email"
+                  class="text-danger">
+            </span>
+
+            <!-- Password -->
+
+            <div class="form-floating mb-3">
+
+                <input asp-for="Password"
+                       type="password"
+                       id="passwordInput"
+                       class="form-control"
+                       placeholder="Password" />
+
+                <label asp-for="Password">
+
+                    <i class="fa-solid fa-lock me-2"></i>
+
+                    Password
+
+                </label>
+
+            </div>
+
+            <span asp-validation-for="Password"
+                  class="text-danger">
+            </span>
+
+            <!-- Password Strength -->
+
+            <div class="mb-3">
+
+                <div class="progress">
+
+                    <div id="passwordStrength"
+                         class="progress-bar"
+                         role="progressbar"
+                         style="width:0%">
+                    </div>
+
+                </div>
+
+                <small id="strengthText"
+                       class="text-muted">
+                    Password Strength
+                </small>
+
+            </div>
+
+            <!-- Role -->
+
+            <div class="form-floating mb-4">
+
+                <select asp-for="Role"
+                        class="form-select">
+
+                    <option value="User">
+                        User
+                    </option>
+
+                    <option value="Admin">
+                        Admin
+                    </option>
+
+                </select>
+
+                <label asp-for="Role">
+
+                    <i class="fa-solid fa-user-shield me-2"></i>
+
+                    Select Role
+
+                </label>
+
+            </div>
+
+            <span asp-validation-for="Role"
+                  class="text-danger">
+            </span>
+
+            <!-- Register Button -->
+
+            <div class="d-grid mb-3">
+
+                <button type="submit"
+                        class="btn btn-success btn-lg">
+
+                    <i class="fa-solid fa-user-plus me-2"></i>
+
+                    Create Account
+
+                </button>
+
+            </div>
+
+            <!-- Login Link -->
+
+            <div class="text-center">
+
+                <p class="mb-2">
+                    Already have an account?
+                </p>
+
+                <a asp-action="Login"
+                   class="btn btn-outline-primary">
+
+                    <i class="fa-solid fa-right-to-bracket me-2"></i>
+
+                    Login
+
+                </a>
+
+            </div>
+
+            <div class="text-center mt-3">
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="text-decoration-none">
+
+                    Back To Home
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        const passwordInput =
+            document.getElementById("passwordInput");
+
+        const strengthBar =
+            document.getElementById("passwordStrength");
+
+        const strengthText =
+            document.getElementById("strengthText");
+
+        passwordInput.addEventListener("keyup", function () {
+
+            let value = passwordInput.value;
+
+            let strength = 0;
+
+            if (value.length >= 6)
+                strength += 25;
+
+            if (/[A-Z]/.test(value))
+                strength += 25;
+
+            if (/[0-9]/.test(value))
+                strength += 25;
+
+            if (/[^A-Za-z0-9]/.test(value))
+                strength += 25;
+
+            strengthBar.style.width =
+                strength + "%";
+
+            if (strength <= 25) {
+
+                strengthBar.className =
+                    "progress-bar bg-danger";
+
+                strengthText.innerText =
+                    "Weak Password";
+            }
+            else if (strength <= 50) {
+
+                strengthBar.className =
+                    "progress-bar bg-warning";
+
+                strengthText.innerText =
+                    "Medium Password";
+            }
+            else if (strength <= 75) {
+
+                strengthBar.className =
+                    "progress-bar bg-info";
+
+                strengthText.innerText =
+                    "Good Password";
+            }
+            else {
+
+                strengthBar.className =
+                    "progress-bar bg-success";
+
+                strengthText.innerText =
+                    "Strong Password";
+            }
+
+        });
+
+    </script>
+
+}

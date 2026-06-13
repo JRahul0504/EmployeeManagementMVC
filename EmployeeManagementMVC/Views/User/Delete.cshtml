@@ -1,0 +1,24 @@
+﻿@model EmployeeManagementMVC.Models.UserDto
+
+<h2>Delete User</h2>
+
+<h4>
+    Are you sure you want to delete
+    @Model.Username ?
+</h4>
+
+<form asp-action="DeleteConfirmed">
+
+    <input asp-for="Id" type="hidden" />
+
+    <button type="submit"
+            class="btn btn-danger">
+        Delete
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>

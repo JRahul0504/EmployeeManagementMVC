@@ -1,0 +1,32 @@
+﻿@model EmployeeManagementMVC.Models.UserDto
+
+<h2>User Details</h2>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Id</th>
+        <td>@Model.Id</td>
+    </tr>
+
+    <tr>
+        <th>Username</th>
+        <td>@Model.Username</td>
+    </tr>
+
+    <tr>
+        <th>Email</th>
+        <td>@Model.Email</td>
+    </tr>
+
+    <tr>
+        <th>Role</th>
+        <td>@Model.Role</td>
+    </tr>
+
+</table>
+
+<a asp-action="Index"
+   class="btn btn-secondary">
+    Back
+</a>
